@@ -1,189 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EV Esports</title>
-    <link rel="icon" href="assets/VCT-Logo-Red.png" type="image/png">
-    <link rel="stylesheet" href="assets/main/home/styles.css">
-    <link rel="preload" href="assets/fonts/tektur-medium.woff" as="font" type="font/woff" crossorigin>
-    <link rel="preload" href="assets/fonts/outfit-regular.woff" as="font" type="font/woff" crossorigin>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exo Vanguard Esports | VALORANT</title>
+<meta name="description" content="Exo Vanguard is a competitive VALORANT esports team from Iran. Meet the roster and follow the journey.">
+<meta name="theme-color" content="#0F1923">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preload" href="fonts/tektur-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/logo.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className="js"</script>
 </head>
 <body>
-    <!-- Background elements -->
-    <div class="background-overlay"></div>
-    <div class="bg-lines"></div>
-    <div class="bg-gradient"></div>
-    
-    <!-- Navbar -->
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="logo" id="logo-link">EV Esports</a>
-            
-            <div class="social-buttons">
-                <a href="https://playvalorant.com/en-us/" class="social-button valorant" aria-label="VALORANT">
-                    <div class="icon-wrapper">
-                        <img src="assets/V_Logomark_Off-White-Edited.png" alt="Valorant icon" width="20" height="20">
-                    </div>
-                </a>
-                <a href="esports.html" class="social-button esports" aria-label="EV ESPORTS">
-                    <div class="icon-wrapper">
-                        <img src="assets/VCT-Logo-White.png" alt="Esports icon" width="20" height="20">
-                    </div>
-                </a>
-            </div>
-        </div>
-    </header>
+<div class="progress" id="prog"></div>
+<div class="curtain" id="curtain"><i></i><i></i><img src="img/logo.webp" alt="" width="300" height="198"></div>
+<header class="nav" id="nav"><a href="#top" class="brand"><img src="img/logo.webp" width="42" height="28" alt="">Exo Vanguard</a>
+<nav><a href="#about">About</a><a href="#roster">Roster</a><a href="#connect">Connect</a></nav>
+<a class="btn sm red nav-cta" href="https://discord.com/invite/MKJCmkdhjt">Join Discord</a></header>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero-content">
-                <div class="team-logo">
-                    <img src="assets/EV-2025.jpg" alt="Exo Vanguard Esports Logo" width="320" height="228" fetchpriority="high">
-                </div>
-                <div class="hero-text">
-                    <h1 class="team-name">Exo Vanguard <span>Esports</span></h1>
-                    <div class="tagline">Dominating the Battlefield Since 2021</div>
-                    <p class="hero-description">A competitive VALORANT team based in The land of Persia, pushing the boundaries of tactical gameplay.</p>
-                </div>
-            </div>
-            <div class="hero-overlay"></div>
-        </section>
+<main id="top">
+<section class="hero" id="hero">
+<div class="light" aria-hidden="true"></div>
+<div class="wrap hero-in">
+<img class="hero-logo" src="img/logo.webp" width="900" height="594" alt="Exo Vanguard logo" fetchpriority="high">
+<h1 aria-label="Exo Vanguard Esports">Exo Vanguard</h1>
+<p class="sub">A VALORANT team from Persia, competing since 2021.</p>
+<div class="cta"><a class="btn red" href="#roster">Meet the roster</a><a class="btn line" href="https://discord.com/invite/MKJCmkdhjt">Join Discord</a></div>
+</div>
+<div class="wrap lineup" id="lineup" aria-label="Main roster"></div>
+</section>
 
-        <!-- About Valorant Section -->
-        <section class="game-section">
-            <div class="section-container">
-                <div class="section-header">
-                    <h2>The Game: <span>VALORANT</span></h2>
-                    <div class="header-line"></div>
-                </div>
-                <div class="content-grid">
-                    <div class="content-card">
-                        <div class="card-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8l4-4"/><path d="M20.55 10.23A9 9 0 1 1 8 4.94"/></svg>
-                        </div>
-                        <h3>5v5 Tactical Shooter</h3>
-                        <p>VALORANT is a free-to-play 5v5 character-based tactical shooter developed by Riot Games, combining precise gunplay with unique agent abilities.</p>
-                    </div>
-                    <div class="content-card">
-                        <div class="card-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                        </div>
-                        <h3>Strategic Gameplay</h3>
-                        <p>The game operates on an economy-round, objective-based, first-to-13 competitive format where attackers try to plant the Spike and defenders try to stop them.</p>
-                    </div>
-                    <div class="content-card">
-                        <div class="card-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                        </div>
-                        <h3>Unique Agents</h3>
-                        <p>Each player selects an agent with distinctive abilities that complement gunplay, creating diverse team compositions and strategies.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="sec" id="about"><div class="wrap">
+<div class="head" data-r><p class="eyebrow">01 &mdash; The game</p><h2>VALORANT, <span>played our way</span></h2></div>
+<div class="cards">
+<article data-r><b>01</b><h3>5v5 tactical shooter</h3><p>A free-to-play, character-based shooter by Riot Games that pairs precise gunplay with unique agent abilities.</p></article>
+<article data-r><b>02</b><h3>Strategic gameplay</h3><p>An economy-round, objective-based, first-to-13 format where attackers plant the Spike and defenders stop them.</p></article>
+<article data-r><b>03</b><h3>Unique agents</h3><p>Every agent brings distinct abilities that complement gunplay, creating diverse compositions and strategies.</p></article>
+</div>
+<div class="head sp" data-r><p class="eyebrow">Our team</p></div>
+<div class="facts" data-r><div><b>2021</b><span>Founded</span></div><div><b>Iran</b><span>Persian Gulf</span></div><div><b>VALORANT</b><span>Our only focus</span></div></div>
+<ul class="phil"><li data-r>Constant improvement through rigorous practice and analysis</li><li data-r>Adaptability in strategy and execution</li><li data-r>Team synergy over individual performance</li><li data-r>Respect for opponents and the competitive spirit</li></ul>
+</div></section>
 
-        <!-- Team Section -->
-        <section class="team-section">
-            <div class="section-container">
-                <div class="section-header">
-                    <h2>Our <span>Team</span></h2>
-                    <div class="header-line"></div>
-                </div>
-                <div class="team-content">
-                    <div class="team-info">
-                        <div class="info-item">
-                            <div class="info-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                            </div>
-                            <div class="info-text">
-                                <h3>Founded</h3>
-                                <p>2021</p>
-                            </div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                            </div>
-                            <div class="info-text">
-                                <h3>Location</h3>
-                                <p>Iran, of Persian Gulf</p>
-                            </div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                            </div>
-                            <div class="info-text">
-                                <h3>Focus</h3>
-                                <p>Competitive VALORANT</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="team-philosophy">
-                        <h3>Team Philosophy</h3>
-                        <ul class="philosophy-list">
-                            <li>
-                                <span class="list-marker"></span>
-                                <span>Constant improvement through rigorous practice and analysis</span>
-                            </li>
-                            <li>
-                                <span class="list-marker"></span>
-                                <span>Adaptability in strategy and execution</span>
-                            </li>
-                            <li>
-                                <span class="list-marker"></span>
-                                <span>Team synergy over individual performance</span>
-                            </li>
-                            <li>
-                                <span class="list-marker"></span>
-                                <span>Respect for opponents and the competitive spirit</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
+<div class="marquee" aria-hidden="true"><div><span>Exo Vanguard</span><span>VALORANT</span><span>Dominate</span><span>Exo Vanguard</span><span>VALORANT</span><span>Dominate</span><span>Exo Vanguard</span><span>VALORANT</span><span>Dominate</span><span>Exo Vanguard</span><span>VALORANT</span><span>Dominate</span></div></div>
 
-        <!-- Connect Section -->
-        <section class="connect-section">
-            <div class="section-container">
-                <div class="section-header">
-                    <h2>Connect <span>With Us</span></h2>
-                    <div class="header-line"></div>
-                </div>
-                <div class="connect-content">
-                    <p>Exo Vanguard is where Exo minds meet Vanguard aim — a team built on passion, teamwork, and the daily grind of competitive gaming.
-                    From tournament plays to unforgettable moments, our journey is always evolving, and you're invited to follow it all.</p>
-                    
-                    <p>Join our Discord to stay updated on matches, events, announcements, and team news — or just to hang out with the community.</p>
-                    
-                    <p>Follow us on Instagram for highlights, player spotlights, clips, and everything that defines the EV experience.</p>
-                    
-                    <p>For business inquiries, sponsorships, or partnership opportunities, feel free to reach out through either platform. We're always open to meaningful collaborations.</p>
-                    
-                    <div class="connect-buttons">
-                        <a href="https://discord.com/invite/MKJCmkdhjt" class="connect-button discord-btn">
-                            <img src="assets/discord-white-icon.png" alt="Discord" width="32" height="32" loading="lazy" style="vertical-align: middle;">
-                            Join Discord
-                        </a>
-                        <a href="https://www.instagram.com/exovanguard.gg" class="connect-button instagram-btn" target="_blank">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="m16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                            Follow Instagram
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
+<section class="roster" id="roster"><div class="wrap">
+<div class="head" data-r><p class="eyebrow">02 &mdash; Roster</p><h2>Meet the <span>team</span></h2></div>
+<div class="stage" data-r>
+<div class="bgname" aria-hidden="true"><span id="bgname"></span></div>
+<div class="card" id="card"><div class="portrait"><img id="pimg" width="1200" height="1200" alt="" sizes="(max-width:760px) 88vw,440px"></div><span class="count" id="count"></span></div>
+<div class="info" id="pinfo">
+<div class="meta"><img class="badge" id="badge" alt="" width="58" height="38"><span class="role" id="prole"></span></div>
+<h3 id="pname"></h3><p class="real" id="preal"></p>
+<p class="label">Signature agents</p><div class="chips" id="chips"></div>
+<div class="nav2"><button class="arrow" id="prev" aria-label="Previous player">&larr;</button><button class="arrow" id="next" aria-label="Next player">&rarr;</button></div>
+</div>
+</div>
+<div class="tabs" data-r><div class="grp"><span>Main roster</span><div class="row" id="rowMain" role="tablist" aria-label="Main roster"></div></div><div class="grp"><span>Substitutes</span><div class="row" id="rowSub" role="tablist" aria-label="Substitutes"></div></div></div>
+</div></section>
 
-    <footer>
-        <div class="footer-content">
-            <p>© <span id="current-year"></span> Exo Vanguard Esports. All rights reserved</p>
-        </div>
-    </footer>
+<section class="sec" id="connect"><div class="wrap">
+<div class="head" data-r><p class="eyebrow">03 &mdash; Connect</p><h2>Connect <span>with us</span></h2></div>
+<p class="lead" data-r>Exo Vanguard is where Exo minds meet Vanguard aim: a team built on passion, teamwork, and the daily grind of competitive gaming. Follow the journey with us.</p>
+<div class="links" data-r>
+<a class="lcard" href="https://discord.com/invite/MKJCmkdhjt"><span class="ico"><img src="img/discord.png" alt="" width="28" height="28"></span><div><h3>Discord</h3><p>Matches, events, announcements and team news.</p></div><span class="go">&rarr;</span></a>
+<a class="lcard" href="https://www.instagram.com/exovanguard.gg" target="_blank" rel="noopener"><span class="ico"><img src="img/instagram.png" alt="" width="28" height="28"></span><div><h3>Instagram</h3><p>Highlights, player spotlights and clips.</p></div><span class="go">&rarr;</span></a>
+</div>
+<p class="note" data-r>Business inquiries, sponsorships or partnerships? Reach out through either platform. We&rsquo;re always open to meaningful collaborations.</p>
+</div></section>
+</main>
+<footer><div class="wrap foot"><a href="#top" class="brand"><img src="img/logo.webp" width="42" height="28" alt="">Exo Vanguard</a><span>&copy; <span id="yr"></span> Exo Vanguard Esports. All rights reserved</span></div></footer>
 
-    <script src="assets/main/home/script.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
