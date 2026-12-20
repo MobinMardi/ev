@@ -16,7 +16,7 @@ const P=[
 ["Default","Mohammad Messgar","Substitute",A("Gekko"),"Peely"]
 ];
 const tabs=[],stage=document.querySelector(".stage");let cur=-1,want=0;
-const pics=P.map(p=>{const m=new Image(),nm=p[4]||p[0];m.width=m.height=1200;m.sizes="(max-width:760px) 88vw,440px";m.srcset=`img/players/${p[0]}-700.webp 700w,img/players/${p[0]}.webp 1200w`;m.src=`img/players/${p[0]}.webp`;m.alt=nm+", Exo Vanguard "+(p[2]==="IGL"?"IGL":p[2].toLowerCase());m.draggable=false;document.querySelector(".portrait").append(m);return m});
+const pics=P.map(p=>{const m=new Image(),nm=p[4]||p[0];m.width=m.height=1254;m.sizes="(max-width:760px) 88vw,440px";m.srcset=`img/players/${p[0]}-700.webp 700w,img/players/${p[0]}.webp 1254w`;m.src=`img/players/${p[0]}.webp`;m.alt=nm+", Exo Vanguard "+(p[2]==="IGL"?"IGL":p[2].toLowerCase());m.draggable=false;document.querySelector(".portrait").append(m);return m});
 function fit(){const s=$("bgname");s.style.fontSize="";const b=parseFloat(getComputedStyle(s).fontSize),w=s.offsetWidth;if(w)s.style.fontSize=Math.min(b*root.clientWidth*.92/w,root.clientWidth>900?320:170)+"px"}
 let lw=root.clientWidth,rf=0;addEventListener("resize",()=>{if(root.clientWidth===lw)return;lw=root.clientWidth;cancelAnimationFrame(rf);rf=requestAnimationFrame(fit)});
 document.fonts&&document.fonts.load("500 100px Tektur").then(fit);
@@ -26,7 +26,7 @@ function apply(i){const p=P[i],nm=p[4]||p[0];cur=i;
 pics.forEach((m,j)=>m.classList.toggle("on",j===i));
 $("pname").textContent=nm;$("bgname").textContent=nm;fit();$("preal").textContent=p[1];$("prole").textContent=p[2];
 $("count").textContent=String(i+1).padStart(2,"0")+" / "+String(P.length).padStart(2,"0");
-$("badge").src=p[2]==="Substitute"?"img/logo-sub.webp":"img/logo-main.webp";
+$("badge").src="img/logo.webp";
 $("chips").innerHTML=p[3].map((a,k)=>`<span style="--i:${k}"><img src="img/agents/${a}_icon.webp" alt="" width="40" height="40">${a}</span>`).join("");
 tabs.forEach((b,j)=>b.setAttribute("aria-selected",j===i))}
 function show(i){i=(i+P.length)%P.length;if(i===want)return;want=i;
