@@ -102,5 +102,5 @@ footer{border-top:1px solid var(--line);padding:2rem 0}.foot{display:flex;align-
 .lite [data-r],.lite .hero-main>*{opacity:1;translate:none;transition:none}.lite .marquee div{animation:none}
 @media(max-width:900px){.nav nav,.nav-cta{display:none}.burger{display:block}.two{grid-template-columns:1fr}.stick{position:static}.facts{grid-template-columns:1fr 1fr;row-gap:2rem}.tabs{grid-template-columns:1fr}
 .bgname{top:calc(min(420px,100vw - var(--pad)*2)*1.08)}.stage{grid-template-columns:minmax(0,420px);justify-content:center}.info{text-align:center}.meta,.chips,.nav2{justify-content:center}}
-@media(max-width:560px){.chips{gap:.5rem}.chips span{gap:.5rem;padding-right:.7rem}.main-r{grid-template-columns:1fr}.rows article{gap:1rem}.line.out>span{-webkit-text-stroke-width:1.5px}}
+@media(max-width:560px){.chips{gap:.5rem;min-height:118px}.chips span{gap:.5rem;padding-right:.7rem}.main-r{grid-template-columns:1fr}.rows article{gap:1rem}.line.out>span{-webkit-text-stroke-width:1.5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

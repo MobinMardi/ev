@@ -6,13 +6,14 @@ if(lite)root.classList.add("lite");
 $("yr").textContent=new Date().getFullYear();
 const A=(...x)=>x;
 const P=[
-["mDev","Mobin Mardi","IGL",A("Jett","Omen")],
-["SiLenT","Amin Mardi","Player",A("Skye","Astra")],
-["Kagami","Hossein Messgar","Player",A("Reyna","Deadlock")],
+["mDev","Mobin Mardi","IGL",A("Jett")],
+["SiLenT","Amin Mardi","Player",A("Reyna","Astra")],
+["Kagami","Hossein Messgar","Player",A("Hush","Clove","Deadlock")],
 ["Mehdi","Mehdi Messgar","Player",A("Reyna","Sage")],
-["Mjolnir","Matin Zareh","Player",A("Reyna","Sova"),"Mj\u00f6lnir"],
+["Mjolnir","Matin Zare","Player",A("Sova"),"Mj\u00f6lnir"],
 ["HAddieS","Hadis Jabbarzadeh","Substitute",A("Raze","Killjoy")],
 ["Lavender","Amirali Jafari","Substitute",A("Neon","Cypher")],
+["Ranger","Matin Ranjbar","Substitute",A("Neon","Breach")],
 ["Default","Mohammad Messgar","Substitute",A("Gekko"),"Peely"]
 ];
 const tabs=[],stage=document.querySelector(".stage");let cur=-1,want=0;
