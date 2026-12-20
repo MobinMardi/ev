@@ -17,7 +17,10 @@ const P=[
 ["Default","Mohammad Messgar","Substitute",A("Gekko"),"Peely"]
 ];
 const tabs=[],stage=document.querySelector(".stage");let cur=-1,want=0;
-const pics=P.map(p=>{const m=new Image(),nm=p[4]||p[0];m.width=m.height=1254;m.sizes="(max-width:760px) 88vw,440px";m.srcset=`img/players/${p[0]}-700.webp 700w,img/players/${p[0]}.webp 1254w`;m.src=`img/players/${p[0]}.webp`;m.alt=nm+", Exo Vanguard "+(p[2]==="IGL"?"IGL":p[2].toLowerCase());m.draggable=false;document.querySelector(".portrait").append(m);return m});
+const pics=P.map(p=>{const m=new Image(),nm=p[4]||p[0];m.width=m.height=1254;m.sizes="(max-width:760px) 88vw,440px";m.dataset.s=`img/players/${p[0]}-700.webp 700w,img/players/${p[0]}.webp 1254w`;m.dataset.u=`img/players/${p[0]}.webp`;m.alt=nm+", Exo Vanguard "+(p[2]==="IGL"?"IGL":p[2].toLowerCase());m.draggable=false;document.querySelector(".portrait").append(m);return m});
+const ld=m=>{if(m.dataset.s){m.srcset=m.dataset.s;m.src=m.dataset.u;delete m.dataset.s}},ldAll=()=>pics.forEach(ld);ld(pics[0]);
+if("IntersectionObserver"in window)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){ldAll();o.disconnect()}},{rootMargin:"1400px 0px"}).observe($("roster"));else ldAll();
+addEventListener("load",()=>setTimeout(ldAll,4000));
 function fit(){const s=$("bgname");s.style.fontSize="";const b=parseFloat(getComputedStyle(s).fontSize),w=s.offsetWidth;if(w)s.style.fontSize=Math.min(b*root.clientWidth*.92/w,root.clientWidth>900?320:170)+"px"}
 let lw=root.clientWidth,rf=0;addEventListener("resize",()=>{if(root.clientWidth===lw)return;lw=root.clientWidth;cancelAnimationFrame(rf);rf=requestAnimationFrame(fit)});
 document.fonts&&document.fonts.load("500 100px Tektur").then(fit);
@@ -31,7 +34,7 @@ $("badge").src="img/logo.webp";
 $("chips").innerHTML=p[3].map((a,k)=>`<span style="--i:${k}"><img src="img/agents/${a}_icon.webp" alt="" width="40" height="40">${a}</span>`).join("");
 tabs.forEach((b,j)=>b.setAttribute("aria-selected",j===i))}
 function show(i){i=(i+P.length)%P.length;if(i===want)return;want=i;
-pics[i].decode().catch(()=>{}).then(()=>{if(want!==i||cur===i)return;const d=i>cur?1:-1;apply(i);
+ld(pics[i]);pics[i].decode().catch(()=>{}).then(()=>{if(want!==i||cur===i)return;const d=i>cur?1:-1;apply(i);
 if(!lite)[$("card"),$("pinfo")].forEach(el=>el.animate([{opacity:0,translate:d*24+"px 0"},{opacity:1,translate:"0 0"}],{duration:450,easing:"cubic-bezier(.2,.8,.2,1)"}))})}
 $("prev").onclick=()=>show(want-1);$("next").onclick=()=>show(want+1);
 document.addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("#roster")){if(e.key==="ArrowRight")show(want+1);if(e.key==="ArrowLeft")show(want-1)}});
@@ -41,8 +44,10 @@ document.querySelectorAll("[data-r]").forEach(el=>{const sib=[...el.parentNode.c
 if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll("[data-r]").forEach(el=>io.observe(el))}else document.querySelectorAll("[data-r]").forEach(el=>el.classList.add("in"));
 const nav=$("nav"),prog=$("prog"),mn=$("mani");mn.innerHTML=mn.textContent.split(" ").map(w=>`<span>${w}</span>`).join(" ");const ws=[...mn.children];let lastN=-1,t=0;
-function onScroll(){t=0;const y=scrollY,h=root.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?y/h:0})`;nav.classList.toggle("sc",y>40);
-const r=mn.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.3))),n=lite?ws.length:Math.round(p*ws.length);if(n!==lastN){lastN=n;ws.forEach((w,i)=>w.classList.toggle("on",i<n))}}
+function updMani(){const r=mn.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.3))),n=lite?ws.length:Math.round(p*ws.length);if(n!==lastN){lastN=n;ws.forEach((w,i)=>w.classList.toggle("on",i<n))}}
+let maniOn=!("IntersectionObserver"in window);
+function onScroll(){t=0;const y=scrollY,h=root.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?y/h:0})`;nav.classList.toggle("sc",y>40);if(maniOn)updMani()}
+if(!maniOn)new IntersectionObserver(es=>{maniOn=es[es.length-1].isIntersecting;updMani()},{rootMargin:"120px 0px"}).observe(mn);
 addEventListener("scroll",()=>{if(!t)t=requestAnimationFrame(onScroll)},{passive:true});onScroll();
 const items=["Exo Vanguard","VALORANT","Dominate","Persia"];$("marq").innerHTML="<div>"+items.map(x=>`<span>${x}</span>`).join("").repeat(4)+"</div>";
 const bg=$("burger"),mu=$("menu");function tog(o){mu.classList.toggle("on",o);bg.setAttribute("aria-expanded",o)}bg.onclick=()=>tog(bg.getAttribute("aria-expanded")!=="true");mu.querySelectorAll("a").forEach(a=>a.onclick=()=>tog(false));
